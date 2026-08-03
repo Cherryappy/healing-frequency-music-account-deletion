@@ -1,0 +1,326 @@
+<title>Delete Your Account — Healing Frequency Music</title>
+<style>
+  :root {
+    --bg: #F5F4F9;
+    --surface: #FFFFFF;
+    --surface-soft: #EFEEF6;
+    --text: #1C2033;
+    --muted: #5B6076;
+    --accent: #2E8B84;
+    --accent-ink: #1F615C;
+    --accent-soft: #DCEDEB;
+    --border: #E3E1EC;
+    --danger: #B23A48;
+    --danger-soft: #F6E4E6;
+    --shadow: 0 1px 2px rgba(28,32,51,.04), 0 12px 32px rgba(28,32,51,.06);
+    --radius: 14px;
+    --wave: rgba(46,139,132,.9);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101220;
+      --surface: #1A1D2C;
+      --surface-soft: #23273A;
+      --text: #ECEBF3;
+      --muted: #9CA1B7;
+      --accent: #5AC7BC;
+      --accent-ink: #A6E6DF;
+      --accent-soft: #1E3A38;
+      --border: #2B2F44;
+      --danger: #E08592;
+      --danger-soft: #3A2429;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.35);
+      --wave: rgba(90,199,188,.85);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F5F4F9; --surface: #FFFFFF; --surface-soft: #EFEEF6; --text: #1C2033;
+    --muted: #5B6076; --accent: #2E8B84; --accent-ink: #1F615C; --accent-soft: #DCEDEB;
+    --border: #E3E1EC; --danger: #B23A48; --danger-soft: #F6E4E6;
+    --shadow: 0 1px 2px rgba(28,32,51,.04), 0 12px 32px rgba(28,32,51,.06);
+    --wave: rgba(46,139,132,.9);
+  }
+  :root[data-theme="dark"] {
+    --bg: #101220; --surface: #1A1D2C; --surface-soft: #23273A; --text: #ECEBF3;
+    --muted: #9CA1B7; --accent: #5AC7BC; --accent-ink: #A6E6DF; --accent-soft: #1E3A38;
+    --border: #2B2F44; --danger: #E08592; --danger-soft: #3A2429;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.35);
+    --wave: rgba(90,199,188,.85);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 56px) 20px 72px;
+  }
+
+  /* Header / identity */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .mark {
+    flex: none;
+    width: 52px; height: 52px;
+    border-radius: 13px;
+    background: linear-gradient(150deg, var(--accent), var(--accent-ink));
+    display: grid; place-items: center;
+    box-shadow: var(--shadow);
+  }
+  .mark svg { width: 30px; height: 30px; display: block; }
+  .brand-text .app { font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
+  .brand-text .dev { color: var(--muted); font-size: .82rem; }
+
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+    margin: 0 0 10px;
+  }
+  .lede { color: var(--muted); font-size: 1.05rem; margin: 0 0 4px; max-width: 60ch; }
+
+  .waves { width: 100%; height: 40px; margin: 22px 0 34px; display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(20px, 4vw, 30px);
+    margin: 0 0 22px;
+  }
+  h2 {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--accent-ink);
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  .meta { display: grid; gap: 12px; }
+  .meta .row {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .meta .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .meta .k { color: var(--muted); font-size: .9rem; }
+  .meta .v { font-weight: 600; text-align: right; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--surface-soft);
+    padding: 2px 7px; border-radius: 6px; font-size: .86em;
+  }
+
+  ul.plain { margin: 0; padding-left: 1.2em; }
+  ul.plain li { margin-bottom: 8px; }
+
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--danger-soft);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    border-radius: 11px; padding: 14px 16px; margin-top: 4px;
+  }
+  .callout svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--danger); }
+  .callout p { font-size: .92rem; color: var(--text); }
+
+  /* Steps */
+  .steps { counter-reset: step; display: grid; gap: 18px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step .num {
+    counter-increment: step; flex: none;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-ink);
+    display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+  }
+  .step .num::before { content: counter(step); }
+  .step .body { padding-top: 2px; }
+  .step .body strong { font-weight: 650; }
+
+  /* Form */
+  form { display: grid; gap: 16px; }
+  .field { display: grid; gap: 6px; }
+  label { font-size: .88rem; font-weight: 600; }
+  label .opt { color: var(--muted); font-weight: 400; }
+  input, textarea {
+    font: inherit; color: var(--text);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px; padding: 11px 13px; width: 100%;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .btn {
+    font: inherit; font-weight: 650; cursor: pointer;
+    background: var(--accent); color: #fff;
+    border: 0; border-radius: 10px; padding: 13px 20px;
+    display: inline-flex; align-items: center; gap: 9px; justify-content: center;
+    transition: filter .15s, transform .05s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+  .btn svg { width: 17px; height: 17px; }
+  .or {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
+    margin: 2px 0;
+  }
+  .or::before, .or::after { content: ""; height: 1px; background: var(--border); flex: 1; }
+  .email-line { font-size: .96rem; }
+  .email-line a { color: var(--accent-ink); font-weight: 650; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: .82rem;
+    margin-top: 30px; line-height: 1.7;
+  }
+  a { color: var(--accent-ink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .waves path { animation: drift 9s ease-in-out infinite alternate; }
+  }
+  @keyframes drift { to { transform: translateX(-24px); } }
+</style>
+
+<div class="wrap">
+
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+        <path d="M3 12h2M8 12h2M13 12h2M18 12h2" opacity=".0"/>
+        <path d="M4 12v0M4 12v0"/>
+        <line x1="4" y1="10" x2="4" y2="14"/>
+        <line x1="8" y1="6" x2="8" y2="18"/>
+        <line x1="12" y1="3" x2="12" y2="21"/>
+        <line x1="16" y1="7" x2="16" y2="17"/>
+        <line x1="20" y1="10" x2="20" y2="14"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="app">Healing Frequency Music</div>
+      <div class="dev">by Healing Frequency Music</div>
+    </div>
+  </div>
+
+  <h1>Delete your Healing Frequency Music account</h1>
+  <p class="lede">This page explains how to request permanent deletion of your account and all associated data from the <strong>Healing Frequency Music</strong> app.</p>
+
+  <svg class="waves" viewBox="0 0 680 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 20 Q -20 4 0 20 T 40 20 T 80 20 T 120 20 T 160 20 T 200 20 T 240 20 T 280 20 T 320 20 T 360 20 T 400 20 T 440 20 T 480 20 T 520 20 T 560 20 T 600 20 T 640 20 T 680 20 T 720 20"
+      fill="none" stroke="var(--wave)" stroke-width="2" opacity=".55"/>
+  </svg>
+
+  <section class="card">
+    <h2>How to request deletion</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num" aria-hidden="true"></div>
+        <div class="body"><strong>Send us a request</strong> using the form below, or email us directly. Please use the email address linked to your account so we can locate it.</div>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true"></div>
+        <div class="body"><strong>We verify ownership</strong> of the account to protect your data, then process the deletion.</div>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true"></div>
+        <div class="body"><strong>Your account is permanently deleted</strong> within 30 days, and we confirm by email once it's done.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What gets deleted</h2>
+    <p>When your request is processed, your <strong>complete user account is permanently deleted</strong>, including:</p>
+    <ul class="plain">
+      <li>Your account profile and login credentials</li>
+      <li>Any saved preferences, playlists, and in-app activity tied to your account</li>
+    </ul>
+    <div class="callout" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>
+      </svg>
+      <p><strong>No data is retained.</strong> We do not keep any of your personal data after deletion. This action is permanent and cannot be undone.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Request account deletion</h2>
+    <form id="deleteForm" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" />
+      </div>
+      <div class="field">
+        <label for="email">Account email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="note">Additional details <span class="opt">(optional)</span></label>
+        <textarea id="note" name="note" placeholder="Anything that will help us locate your account."></textarea>
+      </div>
+      <button class="btn" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/>
+        </svg>
+        Submit deletion request
+      </button>
+    </form>
+
+    <div class="or">or</div>
+    <p class="email-line">Email us directly at <a href="mailto:support@healingfrequencymusic.com?subject=Account%20Deletion%20Request%20-%20Healing%20Frequency%20Music">support@healingfrequencymusic.com</a></p>
+  </section>
+
+  <footer>
+    Healing Frequency Music · App package <code>com.app.healingfrequencymusic</code><br/>
+    This account deletion page is operated by Healing Frequency Music, the developer of the Healing Frequency Music app on Google Play.
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('deleteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var note = document.getElementById('note').value.trim();
+    if (!email) {
+      document.getElementById('email').focus();
+      return;
+    }
+    var subject = 'Account Deletion Request - Healing Frequency Music';
+    var lines = [
+      'I would like to permanently delete my Healing Frequency Music account and all associated data.',
+      '',
+      'Name: ' + (name || '(not provided)'),
+      'Account email: ' + email,
+      'Additional details: ' + (note || '(none)'),
+      '',
+      'App: Healing Frequency Music (com.app.healingfrequencymusic)'
+    ];
+    var href = 'mailto:support@healingfrequencymusic.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+    window.location.href = href;
+  });
+</script>
